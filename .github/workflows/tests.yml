@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         laravel: [10, 11, 12, 13]
-        php: [8.2, 8.3, 8.4, 8.5]
+        php: [8.2, 8.3, 8.4, 8.5, 8.6]
         scout: [10, 11]
         typesense: [5, 6]
         exclude:
@@ -17,7 +17,7 @@ jobs:
             php: 8.2
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: test against Laravel ${{ matrix.laravel }} on PHP ${{ matrix.php }} with Scout ${{ matrix.scout }} and Typesense ${{ matrix.typesense }}
         run: docker build . --build-arg PHP_VERSION=${{ matrix.php }} --build-arg LARAVEL=${{ matrix.laravel }} --build-arg SCOUT=${{ matrix.scout }} --build-arg TYPESENSE=${{ matrix.typesense }}

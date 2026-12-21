@@ -1,10 +1,12 @@
 ARG PHP_VERSION=8.2
 FROM php:$PHP_VERSION-cli-alpine
 
-RUN apk add git zip unzip autoconf make g++
+RUN apk add git zip unzip autoconf make g++ oniguruma-dev
 
 RUN curl -sS https://getcomposer.org/installer | php \
     && mv composer.phar /usr/local/bin/composer
+
+RUN docker-php-ext-install mbstring
 
 WORKDIR /package
 
