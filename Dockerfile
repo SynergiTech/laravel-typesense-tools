@@ -6,6 +6,8 @@ RUN apk add git zip unzip autoconf make g++
 RUN curl -sS https://getcomposer.org/installer | php \
     && mv composer.phar /usr/local/bin/composer
 
+RUN docker-php-ext-install mbstring
+
 WORKDIR /package
 
 RUN adduser -D -g '' dev
